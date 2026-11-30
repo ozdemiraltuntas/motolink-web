@@ -3,7 +3,7 @@
  * aynı oda mesajlarını konuşur: herkes aynı odada buluşur.
  */
 // 1.4.28: Ayarlar > Kullanım kılavuzu (iPhone / web'e göre)
-const GUIDE = [["1. Başlarken (iPhone / web)", "MotoLink'in iPhone'da App Store uygulaması yoktur; web sürümü kullanılır ve Android'dekilerle aynı odalarda konuşursun.\nKurulum: Safari'de adresi aç, alttaki Paylaş (□↑) düğmesine dokun, \"Ana Ekrana Ekle\"yi seç. Artık uygulama gibi ana ekrandan açılır.\nİlk açılışta adını yaz. Mikrofon ve konum iznine \"İzin ver\" de."], ["2. iPhone'un sınırları (önemli)", "• Ekran açık kalmalı: iPhone, arka plandaki web uygulamasının mikrofonunu kapatır. Sürüşte MotoLink ekranı açık dursun (Ayarlar'daki \"Ekran açık kalsın\" seçeneğini aç).\n• Ekran kilitlenirse tekrar açınca \"Odana geri dön\" ile tek dokunuşla dönersin.\n• Yakın mod (internetsiz Bluetooth / Wi-Fi) yoktur; iPhone yakın moda katılamaz.\n• Kaza algılama yoktur.\n• Bildirimler için Safari'de uygulamayı ana ekrana ekleyip bildirim iznini vermen gerekir."], ["3. Oda açma ve odaya girme", "Oda oluştur: Tek seferlik oda hemen açılır. Kalıcı oda için ad yaz, istersen şifre koy; \"Girişte yönetici onayı\" da seçebilirsin.\nOdaya gir: Kod yaz, QR okut ya da gelen bağlantıya dokun. Girdiğin odalar listede durur, kaç kişi olduğu da yazar.\nOdadan ayrılmak için oda sayfasındaki \"Odadan ayrıl\"a dokun."], ["4. Konuşma modları", "• Bas-konuş: Büyük düğmeye basılı tut, konuş, bırak.\n• Eller serbest: Konuşunca mikrofon kendiliğinden açılır.\n• Sürekli açık: Mikrofon hep açıktır.\nYönetici herkesi bas-konuşa alıp kilitleyebilir. Biri konuşurken oda müziği kısılır.\nBüyük düğmenin etrafındaki halkayı sürükleyerek odanın ses seviyesini ayarlarsın."], ["5. Kulaklık ve hoparlör", "Bas-konuş düğmesinin altındaki Kulaklık ve Hoparlör düğmeleriyle çıkışı seçersin. iPhone'da çıkış cihazını seçme sınırlıdır; Bluetooth kulaklık bağlıysa ses oradan gelir. Ses gelmiyorsa iPhone'un ses düğmesine ve sessiz modu anahtarına bak."], ["6. Harita ve navigasyon", "Harita sayfasında odadakilerin yerini ve hızını görürsün. Birine dokununca takip edersin.\nHedef seçip rota çizebilir, uygulama içi navigasyonu başlatabilirsin: dönüş oku, kalan mesafe, varış saati ve hız ekranda görünür.\nSürüşünü kaydedip rotalarına ekleyebilirsin.\nNot: Rotayı videoya çevirme (Sürüş filmi) sadece Android uygulamasındadır; iPhone / web'de yoktur.\nBuluşma noktası: Yönetici YÖNET > \"Buluşma noktası koy\"a dokunur, haritayı kaydırıp ortadaki iğneyle yeri seçer, adı, tarihi ve saati yazar. Nokta odaya kaydolur; odaya giren herkes haritada saatiyle görür, dokununca yol tarifi alır.\nKonum paylaşımı Ayarlar'dan açılıp kapatılır. Kapalıysa kimse seni haritada göremez.\nNot: Hızın görünmesi için konum canlı paylaşılmalı ve ekran açık olmalıdır."], ["7. S.O.S", "S.O.S düğmesine basınca nedeni seç. Çağrın odalardaki ve arkadaşlarındaki herkese gider. İptal edebilirsin.\nBunu internet olan yerde kullanabilirsin. Acil durumda 112'yi ara."], ["8. Mesajlar ve fotoğraf", "💬 Mesajlar'dan odaya ya da tek kişiye yazarsın. Sürüşte yazı kapalıdır, hazır mesajlar kalır.\nYazı satırının yanındaki 📍 düğmesi konumunu odaya gönderir; gelen konuma dokununca harita açılır.\nKamera düğmesiyle fotoğraf gönderirsin; fotoğraf sunucuda saklanmaz.\nUygunsuz mesaj ya da fotoğrafa dokunup \"Bildir\" ya da \"Engelle\" seçebilirsin."], ["9. Müzik ve radyo", "Müzik sayfasında internet radyosu çalarsın. Odada paylaşırsan herkes birlikte dinler. Android'li arkadaşın telefon müziğini paylaşırsa onu da duyarsın.\nRadyo satırında önceki / oynat / sonraki düğmeleri vardır."], ["10. Arkadaşlar", "Arkadaş kodun: Ayarlar ya da Ana sayfadaki \"Arkadaş kodum\"dan görürsün.\nArkadaş ekle: Kodu yaz ya da odada birinin adına dokunup \"Arkadaş olarak ekle\" de. Arkadaşını ararsan ona özel oda açılır.\nUygulaması olmayan birini davet etmek için \"Arkadaş ekle\" ekranındaki \"MotoLink'e davet et\" düğmesini kullan."], ["11. Oda yönetimi (YÖNET)", "Odayı açan ve yönetici yapılanlar YÖNET menüsünü görür:\n• Konuşmaları kaydet / durdur.\n• Herkesi bas-konuşa al, odayı kilitle, herkesi sustur ya da serbest bırak.\n• Girişte yönetici onayı iste.\n• Odaya duyuru gönder: herkesin ekranında çıkar ve sesli okunur.\n• Kayıtlı üyeler: odaya daha önce giren herkesi ve son giriş zamanını görürsün.\n• Oda adını düzenle (adı yanlış yazdıysan): giriş kodu değişmez. Sadece odayı açan yapabilir.\n• Birini odadan çıkar (30 dakika geri giremez), yönetici ekle / çıkar."], ["12. Arkadaşlarını davet etme", "Odadayken Paylaş: \"Android için davet\" ya da \"iPhone için davet\" seç. QR kodu da gösterebilirsin.\nAyarlar > Arkadaşlarını davet et: hepsini birlikte, sadece Android ya da sadece iPhone bağlantısını gönderirsin."], ["13. Hesap, yedek ve telefon değiştirme", "Safari verisi silinse ya da yeni telefona geçsen odaların şunlarla geri gelir:\n• Kimlik kodu: Ayarlar > Hesap ve yedek > \"Kimlik kodum\". \"ML-\" ile başlayan kodu sakla; \"Kodla geri yükle\" ile gir.\n• Google ile bağlan: Aynı Gmail ile girersen hesabın geri gelir. Yanlış hesapla bağlandıysan \"Google bağlantısını kaldır\"a bas.\nKimlik kodunu kimseyle paylaşma."], ["14. Sorun giderme", "Duyamıyoruz: Oda sayfasından çıkıp tekrar girin. Ekranın açık olduğundan ve sessiz modun kapalı olduğundan emin olun.\nHız görünmüyor: Konum izni verilmiş ve konum paylaşımı açık olmalı; ekran açık kalmalı.\nEski sürüm görünüyor: Uygulamayı tamamen kapatıp yeniden aç. Olmazsa Safari'de sayfayı yenile.\nBildirim yok: Uygulamayı ana ekrana ekleyip bildirim iznini ver."]];
+const GUIDE = [["1. Başlarken (iPhone / web)", "MotoLink'in iPhone'da App Store uygulaması yoktur; web sürümü kullanılır ve Android'dekilerle aynı odalarda konuşursun.\nKurulum: Safari'de adresi aç, alttaki Paylaş (□↑) düğmesine dokun, \"Ana Ekrana Ekle\"yi seç. Artık uygulama gibi ana ekrandan açılır.\nİlk açılışta adını yaz. Mikrofon ve konum iznine \"İzin ver\" de."], ["2. iPhone'un sınırları (önemli)", "• Ekran açık kalmalı: iPhone, arka plandaki web uygulamasının mikrofonunu kapatır. Sürüşte MotoLink ekranı açık dursun (Ayarlar'daki \"Ekran açık kalsın\" seçeneğini aç).\n• Ekran kilitlenirse tekrar açınca \"Odana geri dön\" ile tek dokunuşla dönersin.\n• Yakın mod (internetsiz Bluetooth / Wi-Fi) yoktur; iPhone yakın moda katılamaz.\n• Kaza algılama yoktur.\n• Bildirimler için Safari'de uygulamayı ana ekrana ekleyip bildirim iznini vermen gerekir."], ["3. Oda açma ve odaya girme", "Oda oluştur: Tek seferlik oda hemen açılır. Kalıcı oda için ad yaz, istersen şifre koy; \"Girişte yönetici onayı\" da seçebilirsin.\nOdaya gir: Kod yaz, QR okut ya da gelen bağlantıya dokun. Girdiğin odalar listede durur, kaç kişi olduğu da yazar.\nOdadan ayrılmak için oda sayfasındaki \"Odadan ayrıl\"a dokun."], ["4. Konuşma modları", "• Bas-konuş: Büyük düğmeye basılı tut, konuş, bırak.\n• Eller serbest: Konuşunca mikrofon kendiliğinden açılır.\n• Sürekli açık: Mikrofon hep açıktır.\nYönetici herkesi bas-konuşa alıp kilitleyebilir. Biri konuşurken oda müziği kısılır.\nBüyük düğmenin etrafındaki halkayı sürükleyerek odanın ses seviyesini ayarlarsın."], ["5. Kulaklık ve hoparlör", "Bas-konuş düğmesinin altındaki Kulaklık ve Hoparlör düğmeleriyle çıkışı seçersin. iPhone'da çıkış cihazını seçme sınırlıdır; Bluetooth kulaklık bağlıysa ses oradan gelir. Ses gelmiyorsa iPhone'un ses düğmesine ve sessiz modu anahtarına bak."], ["6. Harita ve navigasyon", "Harita sayfasında odadakilerin yerini ve hızını görürsün. Birine dokununca takip edersin.\nHedef seçip rota çizebilir, uygulama içi navigasyonu başlatabilirsin: dönüş oku, kalan mesafe, varış saati ve hız ekranda görünür.\nSürüşünü kaydedip rotalarına ekleyebilirsin.\nNot: Rotayı videoya çevirme (Sürüş filmi) sadece Android uygulamasındadır; iPhone / web'de yoktur.\nBuluşma noktası: Yönetici YÖNET > \"Buluşma noktası koy\"a dokunur, haritayı kaydırıp ortadaki iğneyle yeri seçer, adı, tarihi ve saati yazar. Nokta odaya kaydolur; odaya giren herkes haritada saatiyle görür, dokununca yol tarifi alır.\nKonum paylaşımı Ayarlar'dan açılıp kapatılır. Kapalıysa kimse seni haritada göremez.\nNot: Hızın görünmesi için konum canlı paylaşılmalı ve ekran açık olmalıdır."], ["7. S.O.S", "S.O.S düğmesine basınca nedeni seç. Çağrın odalardaki ve arkadaşlarındaki herkese gider. İptal edebilirsin.\nBunu internet olan yerde kullanabilirsin. Acil durumda 112'yi ara."], ["8. Mesajlar ve fotoğraf", "💬 Mesajlar'dan odaya ya da tek kişiye yazarsın. Sürüşte yazı kapalıdır, hazır mesajlar kalır.\nYazı satırının yanındaki 📍 düğmesi konumunu odaya gönderir; gelen konuma dokununca harita açılır.\nKamera düğmesiyle fotoğraf gönderirsin; fotoğraf sunucuda saklanmaz.\nUygunsuz mesaj ya da fotoğrafa dokunup \"Bildir\" ya da \"Engelle\" seçebilirsin."], ["9. Müzik ve radyo", "Müzik sayfasında internet radyosu çalarsın. Odada paylaşırsan herkes birlikte dinler. Android'li arkadaşın telefon müziğini paylaşırsa onu da duyarsın.\nRadyo satırında önceki / oynat / sonraki düğmeleri vardır."], ["10. Arkadaşlar", "Arkadaş kodun: Ayarlar ya da Ana sayfadaki \"Arkadaş kodum\"dan görürsün.\nArkadaş ekle: Kodu yaz ya da odada birinin adına dokunup \"Arkadaş olarak ekle\" de. Arkadaşını ararsan ona özel oda açılır.\nUygulaması olmayan birini davet etmek için \"Arkadaş ekle\" ekranındaki \"MotoLink'e davet et\" düğmesini kullan."], ["11. Oda yönetimi (YÖNET)", "Odayı açan ve yönetici yapılanlar YÖNET menüsünü görür:\n• Konuşmaları kaydet / durdur.\n• Herkesi bas-konuşa al, odayı kilitle, herkesi sustur ya da serbest bırak.\n• Girişte yönetici onayı iste.\n• Odaya duyuru gönder: herkesin ekranında çıkar ve sesli okunur.\n• Kayıtlı üyeler: odaya daha önce giren herkesi ve son giriş zamanını görürsün.\n• Oda adını düzenle (adı yanlış yazdıysan): giriş kodu değişmez. Sadece odayı açan yapabilir.\n• Oda seçenekleri: odanın satırındaki ✕ ya da satıra uzun basınca menü açılır: odaya bağlan, kodu kopyala, oda üyeliğinden ayrıl, odayı sil (sadece odayı açan, herkes için ya da sadece listenden).\n• Birini odadan çıkar (30 dakika geri giremez), yönetici ekle / çıkar."], ["12. Arkadaşlarını davet etme", "Odadayken Paylaş: \"Android için davet\" ya da \"iPhone için davet\" seç. QR kodu da gösterebilirsin.\nAyarlar > Arkadaşlarını davet et: hepsini birlikte, sadece Android ya da sadece iPhone bağlantısını gönderirsin."], ["13. Hesap, yedek ve telefon değiştirme", "Safari verisi silinse ya da yeni telefona geçsen odaların şunlarla geri gelir:\n• Kimlik kodu: Ayarlar > Hesap ve yedek > \"Kimlik kodum\". \"ML-\" ile başlayan kodu sakla; \"Kodla geri yükle\" ile gir.\n• Google ile bağlan: Aynı Gmail ile girersen hesabın geri gelir. Yanlış hesapla bağlandıysan \"Google bağlantısını kaldır\"a bas.\nKimlik kodunu kimseyle paylaşma."], ["14. Sorun giderme", "Duyamıyoruz: Oda sayfasından çıkıp tekrar girin. Ekranın açık olduğundan ve sessiz modun kapalı olduğundan emin olun.\nHız görünmüyor: Konum izni verilmiş ve konum paylaşımı açık olmalı; ekran açık kalmalı.\nEski sürüm görünüyor: Uygulamayı tamamen kapatıp yeniden aç. Olmazsa Safari'de sayfayı yenile.\nBildirim yok: Uygulamayı ana ekrana ekleyip bildirim iznini ver."]];
 function renderGuide() {
   const b = document.querySelector('#guideBox'); if (!b) return;
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -370,9 +370,78 @@ function renderGuide() {
     box.querySelectorAll('.row').forEach((el) => el.addEventListener('click', (e) => {
       const rs = store.get('rooms', []);
       const mem = e.target.closest && e.target.closest('[data-mem]'); if (mem) { showMembers(mem.dataset.mem); return; }
-      if (e.target.dataset.del !== undefined) { rs.splice(+e.target.dataset.del, 1); store.set('rooms', rs); backupSoon(); setTimeout(() => { try { syncPush(); } catch (e) {} }, 500); renderHome(); renderRoom(); return; }
+      if (el.__lp) { el.__lp = false; return; }
+      if (e.target.dataset.del !== undefined) { const rr = rs[+e.target.dataset.del]; if (rr) roomMenu(rr.code); return; }
       const r = rs[+el.dataset.i]; if (r) joinRoom(r.code, r.pw || '');
     }));
+    // 1.4.33: uzun basınca da oda menüsü
+    box.querySelectorAll('.row').forEach((el) => {
+      let t = null;
+      const stop = () => { clearTimeout(t); t = null; };
+      el.addEventListener('touchstart', (e) => { if (e.target.closest && e.target.closest('[data-mem]')) return; stop(); t = setTimeout(() => { el.__lp = true; const r = store.get('rooms', [])[+el.dataset.i]; if (r) roomMenu(r.code); }, 600); }, { passive: true });
+      ['touchend', 'touchmove', 'touchcancel'].forEach((ev) => el.addEventListener(ev, stop, { passive: true }));
+    });
+  }
+  // 1.4.33: oda menüsü (Android'deki gibi): bağlan / kodu kopyala / üyelikten ayrıl / odayı sil
+  function dropRoomFromList(code) {
+    const rs = store.get('rooms', []).filter((r) => r.code !== code);
+    store.set('rooms', rs); backupSoon(); setTimeout(() => { try { syncPush(); } catch (e) {} }, 500);
+    renderHome(); renderRoom();
+  }
+  async function roomCall(body, okMsg, code, drop) {
+    try {
+      const j = await api(body);
+      if (j && j.error) { toast(j.error, 6000); return false; }
+      if (S.room && S.code === code) await leaveRoom(true);
+      if (drop) dropRoomFromList(code);
+      if (okMsg) toast(okMsg, 5000);
+      return true;
+    } catch (e) { toast('Olmadı: ' + (e.message || 'sunucuya ulaşılamadı'), 6000); return false; }
+  }
+  function roomMenu(code) {
+    const rm = store.get('rooms', []).find((r) => r.code === code); if (!rm) return;
+    const inside = !!S.room && S.code === code;
+    const mine = inside ? (S.owner === S.id) : !!rm.mine;
+    const name = rm.name || code;
+    sheet('<h3>' + esc(name) + '</h3><p class="small">' + esc(code) + '</p>' +
+      (inside ? '<button class="mbtn amber" data-a="back">📻 Odaya dön</button><button class="mbtn raised" data-a="out">⇥ Odadan ayrıl <small>(üyeliğin kalır)</small></button>' : '<button class="mbtn amber" data-a="join">▶ Odaya bağlan</button>') +
+      '<button class="mbtn raised" data-a="copy">📋 Oda kodunu kopyala</button>' +
+      (mine ? '<button class="mbtn danger" data-a="own">👑 Oda üyeliğinden ayrıl <small>(odayı başkasına bırakırsın)</small></button><button class="mbtn danger" data-a="del">🗑 Odayı sil <small>(herkes için ya da sadece listenden)</small></button>'
+            : '<button class="mbtn danger" data-a="leave">⚠ Oda üyeliğinden ayrıl <small>(listenden silinir)</small></button>') +
+      '<button class="mbtn raised" data-a="x">Kapat</button>', (b) => {
+      const on = (a, fn) => { const el = b.querySelector('[data-a="' + a + '"]'); if (el) el.onclick = fn; };
+      on('x', closeSheet);
+      on('join', () => { closeSheet(); joinRoom(code, rm.pw || ''); });
+      on('back', () => { closeSheet(); go('room'); });
+      on('out', () => { closeSheet(); leaveRoom(true); });
+      on('copy', () => { try { navigator.clipboard.writeText(code); toast('Oda kodu kopyalandı'); } catch (e) { toast(code); } closeSheet(); });
+      on('leave', () => {
+        sheet('<h3>⚠ Üyelikten ayrıl</h3><p>"' + esc(name) + '" odasının üyeliğinden ayrılmak istiyor musun? Oda listenden silinir, yöneticiysen yöneticiliğin biter. Oda silinmez; kodla tekrar girebilirsin.</p>' +
+          '<button class="mbtn danger" data-a="yes">EVET, ÜYELİKTEN AYRIL</button><button class="mbtn raised" data-a="no">Vazgeç</button>', (c) => {
+          c.querySelector('[data-a="no"]').onclick = closeSheet;
+          c.querySelector('[data-a="yes"]').onclick = async () => { closeSheet(); await roomCall({ action: 'leave', room: code, identity: S.id }, 'Oda üyeliğinden ayrıldın.', code, true); };
+        });
+      });
+      on('own', () => {
+        const others = inside ? riders().filter((x) => x.id !== S.id) : [];
+        sheet('<h3>👑 Odayı kime bırakalım?</h3><p>"' + esc(name) + '" silinmez, seçtiğin kişi yeni sahibi olur. Sen listenden çıkarsın.' + (others.length ? '' : ' Odada kimse yok; sunucu seçer (önce yöneticiler, yoksa odaya en son giren).') + '</p>' +
+          others.map((x) => '<button class="mbtn raised" data-t="' + esc(x.id) + '">' + esc(x.name) + '</button>').join('') +
+          '<button class="mbtn danger" data-a="auto">Sunucu seçsin</button><button class="mbtn raised" data-a="no">Vazgeç</button>', (c) => {
+          c.querySelector('[data-a="no"]').onclick = closeSheet;
+          const go2 = async (t) => { closeSheet(); await roomCall({ action: 'transfer', room: code, identity: S.id, target: t || '' }, '👑 Oda devredildi. Üyelikten ayrıldın.', code, true); };
+          c.querySelector('[data-a="auto"]').onclick = () => go2('');
+          c.querySelectorAll('[data-t]').forEach((x) => x.onclick = () => go2(x.dataset.t));
+        });
+      });
+      on('del', () => {
+        sheet('<h3>🗑 "' + esc(name) + '" ne olsun?</h3><p>Herkes için silersen içerideki herkes çıkar, oda kodu ve ayarları silinir. Geri alınamaz.</p>' +
+          '<button class="mbtn danger" data-a="all">EVET, HERKES İÇİN SİL</button><button class="mbtn raised" data-a="list">✖ Sadece listemden kaldır</button><button class="mbtn raised" data-a="no">Vazgeç</button>', (c) => {
+          c.querySelector('[data-a="no"]').onclick = closeSheet;
+          c.querySelector('[data-a="all"]').onclick = async () => { closeSheet(); await roomCall({ action: 'delete', room: code, identity: S.id }, '🗑 Oda silindi.', code, true); };
+          c.querySelector('[data-a="list"]').onclick = async () => { closeSheet(); if (S.room && S.code === code) await leaveRoom(true); dropRoomFromList(code); toast('Listenden kaldırıldı.'); };
+        });
+      });
+    });
   }
   // 1.3.2: odadakiler satırı: ilk 3 isim + "+N kişi"; dokununca tam liste
   function roomNames(code) {
@@ -392,9 +461,10 @@ function renderGuide() {
       '<div class="list">' + l.map((n) => '<div class="row raised"><div class="av" style="background:' + colorOf(n) + '">' + esc(initial(n)) + '</div><div class="tx"><b>' + esc(n) + '</b></div></div>').join('') + '</div>' +
       '<button id="memOk" class="mbtn raised">Kapat</button>', (b) => { b.querySelector('#memOk').onclick = closeSheet; });
   }
-  function rememberRoom(code, name, locked, pw) {
+  function rememberRoom(code, name, locked, pw, mine) {
+    const old = store.get('rooms', []).find((r) => r.code === code);
     const rs = store.get('rooms', []).filter((r) => r.code !== code);
-    rs.unshift({ code, name: name || code, locked: !!locked, pw: pw || '' });
+    rs.unshift({ code, name: name || code, locked: !!locked, pw: pw || '', mine: mine !== undefined ? !!mine : !!(old && old.mine) });
     store.set('rooms', rs.slice(0, 15)); setTimeout(() => { try { syncPush(); } catch (e) {} }, 500);
     backupSoon();
   }
@@ -461,7 +531,7 @@ function renderGuide() {
           const apr = !!(pw && b.querySelector('#crApr').checked);
           const j = await api({ action: 'create', room: code, identity: S.id, displayName: name, permanent: true, password: pw, approval: apr });
           const info = j.room || {};
-          rememberRoom(code, info.name || name, !!pw, pw);
+          rememberRoom(code, info.name || name, !!pw, pw, true);
           busy(false);
           joinRoom(code, pw, true);
         } catch (e) { busy(false); toast(e.message || 'Oda açılamadı.', 6000); }
@@ -544,7 +614,7 @@ function renderGuide() {
     S.modes = {}; S.onCall = new Set(); S.callInfo = {}; S.locs = {};
     S.open = false; S.live = false; S.micOn = false;
     S.wantRoom = { code, pw: usePw };
-    rememberRoom(code, S.title, S.locked, usePw);
+    rememberRoom(code, S.title, S.locked, usePw, !!S.owner && S.owner === S.id ? true : (S.owner ? false : undefined));
     // 1.3.0: kayıtlı (kalıcı / şifreli) odaya girince odayı kaydeden diğerlerine bildirim (Android ile aynı)
     if (S.locked || S.permanent) { api({ action: 'token', room: code, identity: S.id, name: S.name || 'Sürücü', password: usePw, avatar: store.get('avatar', '') || '', announce: true, known: true }).catch(() => {}); }
     store.set('lastRoom', { code, pw: usePw, title: S.title }); // uygulama kapanıp açılınca tek dokunuşla geri dönmek için
@@ -1474,6 +1544,7 @@ function renderGuide() {
       (amAdmin() && (S.locked || S.permanent) ? '<button class="mbtn raised" data-a="apr">' + (S.approval ? '🛡 Girişte onay: AÇIK (kapatmak için dokun)' : '🛡 Girişte yönetici onayı iste') + '</button>' : '') +
       '<button class="mbtn raised" data-a="ann">📢 Odaya duyuru gönder</button>' +
       '<button class="mbtn raised" data-a="roster">👥 Kayıtlı üyeler</button>' +
+      '<button class="mbtn raised" data-a="rmenu">⚙ Oda seçenekleri (üyelikten ayrıl / odayı sil)</button>' +
       '<button class="mbtn raised" data-a="rally">📍 Buluşma noktası koy (haritadan)</button>' +
       (S.id === S.owner && S.permanent ? '<button class="mbtn raised" data-a="ren">✏️ Oda adını düzenle</button>' : '') +
       '<p>Tek bir kişi için listede ismine dokun. Gizlilik gereği kimsenin mikrofonu uzaktan açılamaz.</p>' +
@@ -1488,6 +1559,7 @@ function renderGuide() {
         if (a === 'ren') setTimeout(askRenameRoom, 80);
         if (a === 'ann') setTimeout(askAnnounce, 80);
         if (a === 'roster') setTimeout(showRosterAdmin, 80);
+        if (a === 'rmenu') setTimeout(() => roomMenu(S.code), 80);
         if (a === 'rally') setTimeout(rallyPick, 80);
         if (a === 'rec') setTimeout(() => $('#roomRecBtn').onclick(), 80);   // 1.4.4: kayıt YÖNET menüsünde
       });
@@ -2850,7 +2922,7 @@ function renderGuide() {
     $('#liteAuto').textContent = store.get('lite', null) === null ? '(otomatik: ' + (autoLite() ? 'açık' : 'kapalı') + ')' : '';
     c.onchange = () => { store.set('lite', c.checked); applyLite(); $('#liteAuto').textContent = ''; toast(c.checked ? 'Hafif mod açıldı.' : 'Hafif mod kapandı.'); };
   })();
-  const APP_VER = 'web '+'1.4.32'; $('#ver').textContent = APP_VER; $('#verBig').textContent = APP_VER;
+  const APP_VER = 'web '+'1.4.33'; $('#ver').textContent = APP_VER; $('#verBig').textContent = APP_VER;
   setTimeout(() => { try { $('#verFit').textContent = window.__fitInfo || ''; } catch (e) {} }, 1500);   // 1.4.13: ekran ölçüsü (sorun olursa ekran görüntüsünden bakılır)
   $('#privacyBtn').onclick = () => window.open(CFG.SERVER + '?page=gizlilik', '_blank');
   $('#wipeBtn').onclick = () => {
