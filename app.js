@@ -270,6 +270,15 @@ function renderGuide() {
     document.body.classList.remove('lcd-olive', 'lcd-red');
     if (LCD_STYLES[st]) document.body.classList.add(LCD_STYLES[st]);
   }
+  // 1.4.35: Görünüm teması (Metal Konsol koyu · Metal Aydınlık açık)
+  function applyTheme() {
+    const light = store.get('theme', 'dark') === 'light';
+    document.body.classList.toggle('th-light', light);
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', light ? '#cdd3da' : '#111214');
+    document.querySelectorAll('#themeRow .sw').forEach((b) => b.classList.toggle('on', (b.dataset.th === 'light') === light));
+  }
+  applyTheme();
+  document.querySelectorAll('#themeRow .sw').forEach((b) => { b.onclick = () => { store.set('theme', b.dataset.th); applyTheme(); }; });
   // 7 parçalı dijital rakam (eski kırmızı LED/LCD saatlerdeki gibi, hafif eğik)
   function seg7(txt) {
     const SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg' };
@@ -2112,7 +2121,7 @@ function renderGuide() {
       stops = [];
       for (const f of RF) { if (f.me) { const p = await getMyPos(); stops.push({ lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5), n: 'Konumum' }); } else stops.push({ lat: f.lat, lon: f.lon, n: f.n }); }
     } catch (e) { $('#planKm').textContent = 'KONUM YOK'; $('#planSub').textContent = 'Konum izni ver ya da "Nereden"e bir yer yaz.'; return; }
-    // 1.4.34: Google Haritalar'da aç (telefondaki Google Haritalar ya da tarayıcı)
+    // 1.4.35: Google Haritalar'da aç (telefondaki Google Haritalar ya da tarayıcı)
     try {
       const f = stops[0], t = stops[stops.length - 1], via = stops.slice(1, -1).map((x) => x.lat + ',' + x.lon).join('|');
       let ga = document.getElementById('rGmaps');
@@ -2930,7 +2939,7 @@ function renderGuide() {
     $('#liteAuto').textContent = store.get('lite', null) === null ? '(otomatik: ' + (autoLite() ? 'açık' : 'kapalı') + ')' : '';
     c.onchange = () => { store.set('lite', c.checked); applyLite(); $('#liteAuto').textContent = ''; toast(c.checked ? 'Hafif mod açıldı.' : 'Hafif mod kapandı.'); };
   })();
-  const APP_VER = 'web '+'1.4.34'; $('#ver').textContent = APP_VER; $('#verBig').textContent = APP_VER;
+  const APP_VER = 'web '+'1.4.35'; $('#ver').textContent = APP_VER; $('#verBig').textContent = APP_VER;
   setTimeout(() => { try { $('#verFit').textContent = window.__fitInfo || ''; } catch (e) {} }, 1500);   // 1.4.13: ekran ölçüsü (sorun olursa ekran görüntüsünden bakılır)
   $('#privacyBtn').onclick = () => window.open(CFG.SERVER + '?page=gizlilik', '_blank');
   $('#wipeBtn').onclick = () => {

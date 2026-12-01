@@ -668,3 +668,86 @@ body.lcd-red .callline{color:#ff3b2b;text-shadow:none}
 .rl2 .rlogo2 img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
 .rl2 .rlogo2.has{background:#1b1210}
 .rl2 .ltog{flex:none}
+
+/* ===== 1.4.35: Metal Aydınlık teması (Android 0.9.132 ile aynı: sadece renkler değişir, düğme yerleri aynı) ===== */
+body.th-light{--bg1:#dde1e6;--bg2:#cdd3da;--bg3:#d7dce2;--text:#1c2128;--soft:#454b53;--amber:#c24a0a;--green:#1e9e52;--neon:#1e9e52;--red:#d0141c;--lcd:#1b2516;
+ --lcd-bg1:#cbd7b8;--lcd-bg2:#b0be9b;--lcd-ink:#1b2516;--lcd-glow:transparent;--lcd-key:#2c3a22;--lcd-keyink:#d6e6bf;--lcd-line:#4c5a3d}
+body.th-light.lcd-olive{--lcd-bg1:#94af70;--lcd-bg2:#7a955a;--lcd-ink:#161a14;--lcd-key:#242a22;--lcd-keyink:#a8dc7a;--lcd-line:#161a14}
+body.th-light.lcd-red{--lcd-bg1:#1a0504;--lcd-bg2:#050101;--lcd-ink:#ff2e1c;--lcd-glow:rgba(255,42,24,.6);--lcd-key:#3a0a07;--lcd-keyink:#ff4a30;--lcd-line:rgba(255,46,28,.6)}
+body.th-light,body.th-light html{background:#cdd3da;color:var(--text)}
+html:has(body.th-light){background:#cdd3da}
+body.th-light #app{background:repeating-linear-gradient(90deg,rgba(0,0,0,.02) 0 1px,transparent 1px 3px),linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg3))}
+body.th-light .raised{background:linear-gradient(180deg,#f7f8fa,#dfe3e8 55%,#cdd3da);border:1px solid #8e949c;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.14),0 3px 5px rgba(0,0,0,.28)}
+body.th-light .inset{background:linear-gradient(180deg,#c3c9d0,#d3d8de);border:1px solid #8e949c;
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.3),inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(255,255,255,.8)}
+body.th-light .note{color:#555b63}
+body.th-light .sw{color:#2a2f36}
+body.th-light .sw.on{color:#2a1600}
+body.th-light .lcdbox{background:linear-gradient(180deg,#cbd7b8,#b0be9b);border:1px solid #6f7d5d;box-shadow:inset 0 3px 8px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.7)}
+body.th-light .g,body.th-light .codebig{color:var(--lcd);text-shadow:none}
+body.th-light .bezel-lcd{background:linear-gradient(#f4f6f8,#c9cfd6 40%,#aab1b9);box-shadow:0 5px 10px rgba(0,0,0,.3),inset 0 1px 0 #fff}
+body.th-light .lcdx{box-shadow:inset 0 0 18px rgba(0,0,0,.22),inset 0 2px 6px rgba(0,0,0,.3)}
+body.th-light .lcdx::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 4px)}
+body.th-light .ltog i.g{border-color:#2a2f36}
+body.th-light:not(.lcd-olive):not(.lcd-red) .lkey{background:linear-gradient(#f4f6f8,#b9bfc6);color:#1c2128;box-shadow:inset 0 1px 0 #fff,0 2px 0 #6f757d}
+/* alt menü */
+body.th-light .nav{background:linear-gradient(180deg,#e2e6ea,#cdd3da)!important;border-top:1px solid #8e949c}
+body.th-light .nav .it{background-image:url(img/skl_nav_off.webp);color:#d0141c;text-shadow:none}
+body.th-light .nav .it .btn{color:#d0141c}
+body.th-light .nav .it .btn svg{filter:none}
+body.th-light .nav .it.on{background-image:url(img/skl_nav_on.webp);color:#08803c;text-shadow:none}
+body.th-light .nav .it.on .btn{color:#08803c}
+body.th-light .nav .it.on .btn svg{filter:none}
+/* ana sayfa tuşları */
+body.th-light .tile.oda{background-image:url(img/skl_tile_oda.webp);color:#3a1d00}
+body.th-light .tile.kod{background-image:url(img/skl_tile_kodla.webp);color:#14260c}
+body.th-light .tile.oda svg,body.th-light .tile.kod svg{filter:none}
+body.th-light .panel.modes{background-image:url(img/skl_tray.webp)}
+body.th-light .modes .sw{background-image:url(img/skl_mode_up.webp);color:#2a2f36;text-shadow:none}
+body.th-light .modes .sw.on{background-image:url(img/skl_mode_down.webp)}
+body.th-light .modes .sw.on.c-green{color:#0d4a22}
+body.th-light .modes .sw.on.c-orange{color:#7a3a00}
+body.th-light .modes .sw.on.c-red{color:#a00f14}
+body.th-light .stage{background-image:url(img/skl_ptt.webp)}
+body.th-light .stage .wedge.wl{background-image:url(img/skl_wedge_l_off.webp)}
+body.th-light .stage .wedge.wr{background-image:url(img/skl_wedge_r_off.webp)}
+body.th-light .stage .wedge.wl.on{background-image:url(img/skl_wedge_l_on.webp)}
+body.th-light .stage .wedge.wr.on{background-image:url(img/skl_wedge_r_on.webp)}
+body.th-light .stage .wedge{color:#7a3a00}
+body.th-light .sos{background-image:url(img/skl_sos.webp)}
+body.th-light .join,body.th-light .join.red{background-image:url(img/skl_leave.webp);color:#1c2128;text-shadow:none}
+
+/* --- 1.4.35 devam: düğmeler, yazılar, sayaç çerçevesi, teşekkür şeridi --- */
+body.th-light .nav::after{background:#cdd3da}
+body.th-light .nav{background:linear-gradient(180deg,#e2e6ea,#cdd3da)!important}
+body.th-light .sw{background:linear-gradient(180deg,#f7f8fa,#d3d8de 55%,#bcc2c9);border:1px solid #7f868e;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.12),0 2px 3px rgba(0,0,0,.3);color:#2a2f36}
+body.th-light .sw.on{color:#2a1600;background:linear-gradient(180deg,#ffc35a,#f09a1c 60%,#d07c0c);border-color:#5a3304;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.25),0 2px 3px rgba(0,0,0,.6)}
+body.th-light .sw.on::before{content:"✓ "}
+body.th-light .sw.c-green.on{color:#06210f;background:linear-gradient(180deg,#8ff0b6,#35d07f 55%,#1f9a56);border-color:#0d5a2f;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px rgba(53,208,127,.6)}
+body.th-light .sw.c-orange.on{color:#2a1600;background:linear-gradient(180deg,#ffd39a,#ff9a2e 55%,#cc6a0c);border-color:#5a3304;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px rgba(255,154,46,.6)}
+body.th-light .sw.c-red.on{color:#fff;background:linear-gradient(180deg,#ff8a8a,#ff3b3b 55%,#b81a1a);border-color:#4a0408;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 8px rgba(255,59,59,.6)}
+body.th-light .sw.c-yellow.on{color:#2a2000;background:linear-gradient(180deg,#ffec9a,#ffd23c 55%,#c9a10c);border-color:#5a4a04;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 8px rgba(255,210,60,.6)}
+body.th-light .modes .sw{border:0;box-shadow:none;background-color:transparent}
+body.th-light .modes .sw.on{border:0;box-shadow:none}
+body.th-light .sq{color:#2a2f36}
+body.th-light .empty,body.th-light .talk,body.th-light .locrow,body.th-light .gift2 p{color:#2f353c}
+body.th-light .talk.on{color:#1e9e52}
+body.th-light .gift2 b{color:#1c2128}
+body.th-light .gift2{background:linear-gradient(#f2f4f6,#c3c9d0);box-shadow:inset 0 0 0 1px #8a9199}
+body.th-light .kbtn{color:#c24a0a}
+body.th-light .kbtn svg{filter:none}
+body.th-light .mbtn.raised,body.th-light .pbtn{color:#1c2128}
+body.th-light .pg small,body.th-light .tool.mt small,body.th-light .rbt small{color:#2f353c}
+body.th-light .rs small,body.th-light .rsn,body.th-light .nvstat small{color:#4a5058}
+body.th-light .sta .lg{background:#e3e6ea;color:#1c2128;box-shadow:0 0 0 2px #9aa1a9,0 0 0 4px #c9cfd6}
+body.th-light .sta.on .lg{background:#ffb547;color:#2a1600}
+body.th-light .ctr{background:linear-gradient(#f4f6f8,#d0d5db 50%,#a9afb7);box-shadow:0 5px 0 #6f757d,0 6px 10px rgba(0,0,0,.3);color:#1c2128}
+body.th-light .ctr:active{box-shadow:0 2px 0 #6f757d}
+body.th-light .cnt-off{color:#4a5058;background:#d3d8de;border-color:#8e949c}
+body.th-light .cnt-on{color:#0d4a22;background:#bfe6c8;border-color:#35b866}
+body.th-light .chip.all .av{background:#e3e6ea;border-color:#8e949c;color:#1c2128}
+body.th-light .volrow input{accent-color:#c24a0a}
+body.th-light .join .jtxt,body.th-light .join b{color:#1c2128}
+.thmodes{display:flex;gap:6px;margin:10px 0 0;padding:6px}.thmodes .sw{flex:1}
