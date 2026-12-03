@@ -1333,6 +1333,7 @@ function renderGuide() {
     } catch (e) {}
     $('#talkingText').textContent = talking.length ? '🎙 ' + talking.join(', ') + (talking.length > 1 || talking[0] === 'Sen' ? ' konuşuyor' : ' konuşuyor') : 'Kimse konuşmuyor';
     const me = S.locs[S.id];
+    try { lbWantLevels(list.map((x) => x.id)); } catch (e) {}
     const ridersChanged = setHtml('#riders', list.map((x) => {
       const loc = S.locs[x.id];
       const line = [];
@@ -1350,7 +1351,7 @@ function renderGuide() {
       const lock = S.silenced.has(x.id) ? '🔇' : (S.lockedIds.has(x.id) ? '🔒' : '');
       return '<button class="rider raised' + (x.speaking ? ' speak' : '') + '" data-id="' + esc(x.id) + '">' +
         '<div class="av" style="background:' + colorOf(x.id) + '">' + avIn(x.id, x.name) + '</div>' +
-        '<div class="tx"><div class="nm"><span class="n">' + esc(x.name) + '</span>' + crown + lock + badge + '</div><small>' + esc(line.join(' · ')) + '</small></div>' +
+        '<div class="tx"><div class="nm">' + lbBadge(x.id) + '<span class="n">' + esc(x.name) + '</span>' + crown + lock + badge + '</div><small>' + esc(line.join(' · ')) + '</small></div>' +
         '<span class="sics">' + ic + '</span></button>';
     }).join(''));
     if (ridersChanged) $$('#riders .rider').forEach((el) => el.addEventListener('click', (e) => {
@@ -1712,11 +1713,142 @@ function renderGuide() {
     catch (e) { toast(name + '\'e çıkış komutu gönderildi; sunucu: ' + (e.message || 'ulaşılamadı')); }
   }
 
+  // ------------------------------------------------------------ sıralama ve ünvan (1.4.36)
+  // Süre (odada en az 2 kişi) ve km, mevcut 5 dakikalık "tick" isteğine eklenir: ek istek, ek kota yok.
+  const LB = { sec: 0, m: 0, last: null, levels: {}, lvAt: 0, lvKey: '', lvBusy: false, show: store.get('lbShow', true) !== false };
+  const LB_HOURS = [0, 10, 50, 150, 400, 1000], LB_KMS = [0, 500, 2500, 10000, 30000, 100000];
+  const LB_BOARD = ['#5d6068', '#2f7a4a', '#2a5fa8', '#16306b', '#b3202a', '#101114'];
+  const LB_SPEC = [null, [0, 1], [0, 2], [0, 3], [2, 1], [3, 2], [4, 3]];
+  function lbLevel(v, steps) { let lv = 1; steps.forEach((x, i) => { if (v >= x) lv = i + 1; }); return lv; }
+  function lbStar(cx, cy, r) { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .42 : r; p.push((cx + q * Math.cos(a)).toFixed(1) + ',' + (cy + q * Math.sin(a)).toFixed(1)); } return '<polygon points="' + p.join(' ') + '" fill="#ffcf4a"/>'; }
+  /** Omuz rütbesi tarzı ünvan simgesi (seviye 1..6) */
+  function lbBadgeSvg(k, h) {
+    k = Math.max(1, Math.min(6, k | 0)); const sp = LB_SPEC[k], st = sp[0], sr = sp[1];
+    let o = '<rect x="6" y="3" width="48" height="64" rx="6" fill="' + LB_BOARD[k - 1] + '" stroke="' + (k === 6 ? '#ffcf4a' : 'rgba(0,0,0,.5)') + '" stroke-width="' + (k === 6 ? 2.6 : 1.2) + '"/>' +
+      '<circle cx="30" cy="14" r="5.5" fill="none" stroke="#ffcf4a" stroke-width="1.8"/>';
+    const sy = (sr === 1 ? 36 : 30) + (k <= 3 ? 8 : 0), xs = { 1: [30], 2: [22, 38], 3: [16, 30, 44] }[sr];
+    xs.forEach((x) => { o += lbStar(x, sy, 6.5); });
+    for (let i = 0; i < st; i++) { const y = 44 + i * 7 + (st >= 3 ? -4 : 0); o += '<rect x="12" y="' + y + '" width="36" height="4.2" rx="1" fill="#ffcf4a"/>'; }
+    return '<svg class="lbb" width="' + Math.round(h * 60 / 70) + '" height="' + h + '" viewBox="0 0 60 70" aria-hidden="true">' + o + '</svg>';
+  }
+  function lbBadge(id) { const lv = LB.levels[id]; return lv ? lbBadgeSvg(lv, 18) : ''; }
+  function lbFix(lat, lon, t) {
+    const p = LB.last; LB.last = { lat, lon, t };
+    if (!p) return;
+    const dt = (t - p.t) / 1000; if (dt <= 0) return;
+    const d = dist({ lat: p.lat, lon: p.lon }, { lat, lon });
+    if (d < 3 || d > 5000 || d / dt > 70) return;    // durağan titreşim, GPS sıçraması ve 250 km/s üstü sayılmaz
+    LB.m += d;
+  }
+  function lbAttach(b) {
+    const sec = Math.floor(LB.sec), km = Math.round(LB.m / 100) / 10;
+    if (sec > 0 || km > 0) { b.lbs = sec; b.lbk = km; b.lbrk = km; LB.sec -= sec; LB.m -= km * 1000; }
+    if (S.name) { b.name = S.name; b.lbshow = LB.show ? '1' : '0'; }
+  }
+  async function lbWantLevels(ids) {
+    const key = ids.slice().sort().join(',');
+    if (LB.lvBusy || !S.code || (key === LB.lvKey && Date.now() - LB.lvAt < 600000)) return;
+    LB.lvBusy = true; LB.lvKey = key; LB.lvAt = Date.now();
+    try {
+      const j = await api({ action: 'lb_levels', room: 'PUSH', identity: S.id, ids: ids.slice(0, 60) });
+      Object.assign(LB.levels, j.lv || {});
+      LB.lvBusy = false; renderRoom();
+    } catch (e) { LB.lvBusy = false; }
+  }
+  function lbFmtTime(sec) { const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60); return h > 0 ? h + ' sa ' + m + ' dk' : m + ' dk'; }
+  function lbFmtKm(v) { return (v >= 100 ? Math.round(v).toLocaleString('tr-TR') : (Math.round(v * 10) / 10).toLocaleString('tr-TR')) + ' km'; }
+  const LB_PERIODS = [['day', 'Günlük'], ['month', 'Aylık'], ['year', 'Yıllık'], ['all', 'Tüm zamanlar']];
+  const LB_RPERIODS = [['week', 'Bu hafta'], ['month', 'Bu ay'], ['all', 'Tüm zamanlar']];
+  const LBS = { page: 'rank', view: 'time', period: 'month', rperiod: 'week', boards: {}, room: null, loading: false, err: '' };
+  async function lbLoad() {
+    LBS.loading = true; LBS.err = ''; lbRender();
+    try {
+      const [t, k] = await Promise.all([
+        api({ action: 'lb_get', room: 'PUSH', identity: S.id, scope: 'time', period: LBS.period }),
+        api({ action: 'lb_get', room: 'PUSH', identity: S.id, scope: 'km', period: LBS.period })
+      ]);
+      LBS.boards = { time: t, km: k };
+    } catch (e) { LBS.err = 'Sıralama alınamadı. İnternetini kontrol et. (Sunucu 0.9.65 yayınlandı mı?)'; }
+    LBS.loading = false; lbRender();
+  }
+  async function lbLoadRoom() {
+    if (!S.room || !S.code) return;
+    try { LBS.room = await api({ action: 'lb_room', room: S.code, identity: S.id, period: LBS.rperiod }); } catch (e) { LBS.room = null; }
+    lbRender();
+  }
+  function lbRowHtml(rank, e, right, sub) {
+    return '<div class="lbrow' + (e.me ? ' me' : '') + '"><b class="lbn">' + rank + '</b><div class="av" style="background:' + colorOf(e.i || e.n) + '">' + esc(initial(e.n)) + '</div>' +
+      lbBadgeSvg(e.lv, 20) + '<span class="lbnm">' + esc(e.n) + (e.me ? ' (sen)' : '') + '</span><span class="lbv">' + right + (sub ? '<small>' + sub + '</small>' : '') + '</span></div>';
+  }
+  function lbRender() {
+    const ov = $('#lbOv'); if (!ov || ov.classList.contains('hidden')) return;
+    const inRoom = !!(S.room && S.code);
+    if (LBS.view === 'room' && !inRoom) LBS.view = 'time';
+    const t = (LBS.boards.time || {}).me, k = (LBS.boards.km || {}).me;
+    let h = '<div class="chead"><button id="lbBack" class="cback">‹ Geri</button><h3>' + (LBS.page === 'rank' ? 'SIRALAMA' : 'ÜNVANLARIM') + '</h3><button id="lbSwap" class="lblink">' + (LBS.page === 'rank' ? 'Ünvanlarım ›' : 'Sıralama ›') + '</button></div>';
+    if (LBS.page === 'titles') {
+      const hours = ((t || {}).sec || 0) / 3600, km = (k || t || {}).km || 0;
+      const lad = (title, labels, cur, info) => '<div class="lbladh"><b>' + title + '</b><small>' + info + '</small></div>' + labels.map((l, i) => {
+        const lv = i + 1, on = lv === cur;
+        return '<div class="lbrow lad' + (on ? ' me' : '') + '">' + lbBadgeSvg(lv, 26) + '<span class="lbnm"><b>' + lv + '. seviye</b><small>' + (on ? 'şu anki ünvanın' : lv < cur ? 'kazanıldı' : 'kilitli') + '</small></span><span class="lbv">' + (lv === 1 ? 'başlangıç' : l) + '</span></div>';
+      }).join('');
+      const nx = (v, steps, u) => { const lv = lbLevel(v, steps); if (lv >= steps.length) return 'En üst seviyedesin. Teşekkürler!'; return 'Sonraki seviyeye ' + (Math.round((steps[lv] - v) * 10) / 10).toLocaleString('tr-TR') + ' ' + u + ' kaldı'; };
+      h += '<div class="lbbody">' + lad('ODADA SÜRE ÜNVANLARI', LB_HOURS.map((x) => x + ' sa'), lbLevel(hours, LB_HOURS), nx(hours, LB_HOURS, 'sa')) +
+        lad('KİLOMETRE ÜNVANLARI', LB_KMS.map((x) => x.toLocaleString('tr-TR') + ' km'), lbLevel(km, LB_KMS), nx(km, LB_KMS, 'km')) + '</div>';
+    } else {
+      const per = (LB_PERIODS.find((x) => x[0] === LBS.period) || [])[1] || '';
+      h += '<div class="lbLcd"><small>BENİM SIRALAMAM · ' + String(per).toLocaleUpperCase('tr-TR') + '</small><div class="lbtwo">' +
+        '<div><small>ODADA SÜRE</small><b>' + (t && t.rank > 0 ? '#' + t.rank : '—') + '</b><small>' + (t && t.v > 0 ? lbFmtTime(t.v) : 'henüz yok') + '</small></div>' +
+        '<div><small>KİLOMETRE</small><b>' + (k && k.rank > 0 ? '#' + k.rank : '—') + '</b><small>' + (k && k.v > 0 ? lbFmtKm(k.v) : 'henüz yok') + '</small></div></div></div>';
+      const views = [['time', 'ODADA SÜRE'], ['km', 'KİLOMETRE']].concat(inRoom ? [['room', 'BU ODA']] : []);
+      h += '<div class="lbtabs">' + views.map((v) => '<button class="mbtn ' + (LBS.view === v[0] ? 'amber' : 'raised') + '" data-v="' + v[0] + '">' + v[1] + '</button>').join('') + '</div>';
+      const pers = LBS.view === 'room' ? LB_RPERIODS : LB_PERIODS, cur = LBS.view === 'room' ? LBS.rperiod : LBS.period;
+      h += '<div class="lbtabs sm">' + pers.map((p) => '<button class="mbtn ' + (cur === p[0] ? 'amber' : 'raised') + '" data-p="' + p[0] + '">' + p[1] + '</button>').join('') + '</div><div class="lbbody">';
+      if (LBS.err) h += '<div class="lbnote">' + esc(LBS.err) + '</div>';
+      else if (LBS.loading && !LBS.boards.time) h += '<div class="lbnote">Yükleniyor…</div>';
+      else if (LBS.view === 'room') {
+        const r = LBS.room;
+        if (!r) h += '<div class="lbnote">Yükleniyor…</div>';
+        else {
+          h += r.list.length ? r.list.map((e, i) => lbRowHtml(i + 1, e, lbFmtTime(e.sec), e.km > 0 ? lbFmtKm(e.km) : '')).join('') : '<div class="lbnote">Bu odada bu dönemde henüz süre yok.<br>Odada en az 2 kişi birlikteyken süre işler.</div>';
+          h += '<div class="lbrec"><div><small>🏅 En uzun süre</small><b>' + (r.recSec ? lbFmtTime(r.recSec.sec) : '—') + '</b><small>' + esc(r.recSec ? r.recSec.n : 'bu hafta') + '</small></div>' +
+            '<div><small>🏅 En çok yol</small><b>' + (r.recKm ? lbFmtKm(r.recKm.km) : '—') + '</b><small>' + esc(r.recKm ? r.recKm.n : 'bu hafta') + '</small></div></div>';
+        }
+      } else {
+        const b = LBS.boards[LBS.view];
+        if (!b || !b.top.length) h += '<div class="lbnote">Bu dönemde henüz kimse yok.<br>Odada başkalarıyla konuştukça ve sürdükçe burada görünürsün.</div>';
+        else {
+          if (b.top.length >= 3) {
+            const pc = (i, cl) => '<div class="lbpod ' + cl + (b.top[i].me ? ' me' : '') + '"><b class="pn">' + (i + 1) + '</b><span class="pm">' + lbBadgeSvg(b.top[i].lv, 16) + esc(b.top[i].n) + '</span><span class="pv">' + (LBS.view === 'km' ? lbFmtKm(b.top[i].v) : lbFmtTime(b.top[i].v)) + '</span></div>';
+            h += '<div class="lbpods">' + pc(1, 'p2') + pc(0, 'p1') + pc(2, 'p3') + '</div>';
+          }
+          const rest = b.top.length >= 3 ? b.top.slice(3) : b.top, off = b.top.length >= 3 ? 3 : 0;
+          h += rest.map((e, i) => lbRowHtml(i + 1 + off, e, LBS.view === 'km' ? lbFmtKm(e.v) : lbFmtTime(e.v), '')).join('');
+        }
+      }
+      h += '</div>';
+    }
+    h += '<label class="lbshow"><div><b>Sıralamada görün</b><small>' + (LB.show ? 'Adın sıralamalarda ve isminin başında ünvan simgen görünür.' : 'Gizlisin: listelerde görünmezsin, süren ve kilometren yine de biriktirilir.') + '</small></div><input type="checkbox" id="lbShowCk" class="switch"' + (LB.show ? ' checked' : '') + '></label>';
+    ov.innerHTML = h;
+    $('#lbBack').onclick = () => { if (LBS.page === 'titles') { LBS.page = 'rank'; lbRender(); } else lbClose(); };
+    $('#lbSwap').onclick = () => { LBS.page = LBS.page === 'rank' ? 'titles' : 'rank'; lbRender(); };
+    ov.querySelectorAll('.lbtabs:not(.sm) [data-v]').forEach((b) => b.onclick = () => { LBS.view = b.dataset.v; if (LBS.view === 'room') lbLoadRoom(); lbRender(); });
+    ov.querySelectorAll('.lbtabs.sm [data-p]').forEach((b) => b.onclick = () => { if (LBS.view === 'room') { LBS.rperiod = b.dataset.p; lbLoadRoom(); } else { LBS.period = b.dataset.p; lbLoad(); } lbRender(); });
+    $('#lbShowCk').onchange = (e) => {
+      LB.show = e.target.checked; store.set('lbShow', LB.show);
+      api({ action: 'lb_report', room: 'PUSH', identity: S.id, name: S.name || 'Sürücü', lbshow: LB.show ? '1' : '0' }).catch(() => {});
+      lbRender();
+    };
+  }
+  function lbOpen() { const ov = $('#lbOv'); LBS.page = 'rank'; ov.classList.remove('hidden'); lbRender(); lbLoad(); if (LBS.view === 'room') lbLoadRoom(); }
+  function lbClose() { $('#lbOv').classList.add('hidden'); }
+
   // ------------------------------------------------------------ kullanım sayacı (yönetici istatistiği ve dakika sayımı)
   function tick(minutes) {
     if (!S.code) return;
     const b = { action: 'tick', room: S.code, identity: S.id, minutes, server: S.server };
     const l = S.myLoc; if (l) { b.lat = Math.round(l.lat * 10) / 10; b.lon = Math.round(l.lon * 10) / 10; }
+    try { lbAttach(b); } catch (e) {}
     beacon(b);
   }
   function startTicks() {
@@ -1724,8 +1856,11 @@ function renderGuide() {
     S.lastTick = Date.now();
     S.tickFirst = setTimeout(() => tick(0), 20000);
     S.tickTimer = setInterval(() => { S.lastTick = Date.now(); tick(5); }, 5 * 60000);
+    clearInterval(S.lbTimer);
+    // 1.4.36: sıralama için süre sadece yanında en az bir kişi varken sayılır
+    S.lbTimer = setInterval(() => { if (riders().length > 1) LB.sec += 5; }, 5000);
   }
-  function stopTicks() { clearTimeout(S.tickFirst); clearInterval(S.tickTimer); S.tickFirst = S.tickTimer = null; }
+  function stopTicks() { clearTimeout(S.tickFirst); clearInterval(S.tickTimer); clearInterval(S.lbTimer); S.tickFirst = S.tickTimer = S.lbTimer = null; }
   function finalTick() {
     if (!S.lastTick) return;
     const m = (Date.now() - S.lastTick) / 60000;
@@ -1760,6 +1895,7 @@ function renderGuide() {
     S.watchId = navigator.geolocation.watchPosition((pos) => {
       const c = pos.coords;
       S.myLoc = { lat: c.latitude, lon: c.longitude, spd: c.speed != null && c.speed >= 0 ? Math.round(c.speed * 3.6) : 0 };
+      try { lbFix(c.latitude, c.longitude, pos.timestamp || Date.now()); } catch (e) {}
       if (S.locMode !== 'off') { S.locs[S.id] = { id: S.id, name: S.name || 'Ben', lat: S.myLoc.lat, lon: S.myLoc.lon, spd: S.myLoc.spd, at: Date.now() }; sendLoc(false); }
       renderMapRiders();
     }, (err) => {
@@ -2918,6 +3054,7 @@ function renderGuide() {
     img.onerror = () => { URL.revokeObjectURL(u); toast('Fotoğraf okunamadı.'); };
     img.src = u;
   };
+  $('#lbOpen').onclick = lbOpen;
   $('#saveName').onclick = () => {
     const v = $('#nameInput').value.trim();
     if (v.length < 2) { toast('Adın en az 2 harf olmalı.'); return; }
