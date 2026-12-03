@@ -1713,7 +1713,7 @@ function renderGuide() {
     catch (e) { toast(name + '\'e çıkış komutu gönderildi; sunucu: ' + (e.message || 'ulaşılamadı')); }
   }
 
-  // ------------------------------------------------------------ sıralama ve ünvan (1.4.36)
+  // ------------------------------------------------------------ sıralama ve ünvan (1.4.37)
   // Süre (odada en az 2 kişi) ve km, mevcut 5 dakikalık "tick" isteğine eklenir: ek istek, ek kota yok.
   const LB = { sec: 0, m: 0, last: null, levels: {}, lvAt: 0, lvKey: '', lvBusy: false, show: store.get('lbShow', true) !== false };
   const LB_HOURS = [0, 10, 50, 150, 400, 1000], LB_KMS = [0, 500, 2500, 10000, 30000, 100000];
@@ -1731,7 +1731,7 @@ function renderGuide() {
     for (let i = 0; i < st; i++) { const y = 44 + i * 7 + (st >= 3 ? -4 : 0); o += '<rect x="12" y="' + y + '" width="36" height="4.2" rx="1" fill="#ffcf4a"/>'; }
     return '<svg class="lbb" width="' + Math.round(h * 60 / 70) + '" height="' + h + '" viewBox="0 0 60 70" aria-hidden="true">' + o + '</svg>';
   }
-  function lbBadge(id) { const lv = LB.levels[id]; return lv ? lbBadgeSvg(lv, 18) : ''; }
+  function lbBadge(id) { return lbBadgeSvg(LB.levels[id] || 1, 18); }
   function lbFix(lat, lon, t) {
     const p = LB.last; LB.last = { lat, lon, t };
     if (!p) return;
@@ -1857,7 +1857,7 @@ function renderGuide() {
     S.tickFirst = setTimeout(() => tick(0), 20000);
     S.tickTimer = setInterval(() => { S.lastTick = Date.now(); tick(5); }, 5 * 60000);
     clearInterval(S.lbTimer);
-    // 1.4.36: sıralama için süre sadece yanında en az bir kişi varken sayılır
+    // 1.4.37: sıralama için süre sadece yanında en az bir kişi varken sayılır
     S.lbTimer = setInterval(() => { if (riders().length > 1) LB.sec += 5; }, 5000);
   }
   function stopTicks() { clearTimeout(S.tickFirst); clearInterval(S.tickTimer); clearInterval(S.lbTimer); S.tickFirst = S.tickTimer = S.lbTimer = null; }

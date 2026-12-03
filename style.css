@@ -752,7 +752,7 @@ body.th-light .volrow input{accent-color:#c24a0a}
 body.th-light .join .jtxt,body.th-light .join b{color:#1c2128}
 .thmodes{display:flex;gap:6px;margin:10px 0 0;padding:6px}.thmodes .sw{flex:1}
 
-/* 1.4.36: sıralama ve ünvan */
+/* 1.4.37: sıralama ve ünvan */
 .lbov{z-index:950;overflow:hidden}
 .lbov .chead h3{text-align:center}
 .lblink{flex:none;color:var(--amber);font-weight:800;font-size:14px;padding:8px}
